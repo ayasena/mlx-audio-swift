@@ -433,6 +433,8 @@ public final class MossTranscribeDiarizeModel: Module, STTGenerationModel {
             }
 
             return Self.combineChunkOutputs(outputs, totalTime: Date().timeIntervalSince(start))
+        } catch is CancellationError {
+            return Self.combineChunkOutputs([], totalTime: Date().timeIntervalSince(start))
         } catch {
             fatalError("MOSS-Transcribe-Diarize generation failed: \(error)")
         }
